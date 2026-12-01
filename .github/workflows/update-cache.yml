@@ -17,7 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # always the latest script, even on a "Re-run"
+          fetch-depth: 0
 
       - name: Free disk space for the PDB (several GB)
         run: |
@@ -39,5 +42,7 @@ jobs:
             echo "Nothing new."
           else
             git commit -m "Brave symbol cache: $(date -u +%Y-%m-%d)"
-            git push
+            # main may have moved during the run: rebase, then publish.
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
           fi
