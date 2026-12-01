@@ -26,7 +26,8 @@ import urllib.request
 import zipfile
 import zlib
 
-RELEASES_API = "https://api.github.com/repos/brave/brave-browser/releases?per_page=40"
+RELEASES_API = "https://api.github.com/repos/brave/brave-browser/releases?per_page=100"
+LATEST_API = "https://api.github.com/repos/brave/brave-browser/releases/latest"
 ARCHIVE_URL = "https://github.com/brave/brave-browser/releases/download/{tag}/brave-{tag}-win32-x64.zip"
 SYMBOLS_URL = "https://brave-symbols.s3.brave.com/chrome.dll.pdb/{key}/chrome.dll.pdb"
 
@@ -270,19 +271,43 @@ def extract_chrome_dll(zip_path, target):
                 dst.write(block)
 
 
+def _has_windows_archive(rel):
+    wanted = "brave-%s-win32-x64.zip" % rel["tag_name"]
+    return any(a.get("name") == wanted for a in rel.get("assets", []))
+
+
+def _is_stable(rel):
+    # Brave does not mark Nightly/Beta builds as "prerelease" on GitHub:
+    # only releases named "Release vX.Y.Z ..." are stable.
+    name = (rel.get("name") or "").strip()
+    return (not rel.get("draft") and not rel.get("prerelease")
+            and name.lower().startswith("release v"))
+
+
 def stable_releases(count, token):
-    with http_get(RELEASES_API, token) as r:
-        releases = json.load(r)
     tags = []
-    for rel in releases:
-        if rel.get("draft") or rel.get("prerelease"):
-            continue
-        tag = rel["tag_name"]
-        wanted = "brave-%s-win32-x64.zip" % tag
-        if any(a.get("name") == wanted for a in rel.get("assets", [])):
-            tags.append(tag)
+    # 1) The release GitHub marks as "latest" = Brave's current stable.
+    with http_get(LATEST_API, token) as r:
+        latest = json.load(r)
+    if _has_windows_archive(latest):
+        tags.append(latest["tag_name"])
+    log("Latest stable release: %s (%s)" % (latest["tag_name"], latest.get("name")))
+
+    # 2) Previous stables (many Nightly/Beta builds in between: several pages).
+    for page in range(1, 6):
         if len(tags) >= count:
             break
+        with http_get(RELEASES_API + "&page=%d" % page, token) as r:
+            releases = json.load(r)
+        if not releases:
+            break
+        for rel in releases:
+            if rel["tag_name"] in tags or not _is_stable(rel) or not _has_windows_archive(rel):
+                continue
+            tags.append(rel["tag_name"])
+            if len(tags) >= count:
+                break
+    log("Stable versions covered: %s" % ", ".join(tags))
     return tags
 
 
