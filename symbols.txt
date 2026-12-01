@@ -1,0 +1,18 @@
+// Decorated names of the functions used by the mod brave-remove-context-menu-items.
+// Must exactly match the LR"(...)" strings in the mod (same order not required).
+?IsCommandIdVisible@RenderViewContextMenu_Chromium@@UEBA_NH@Z
+?IsCommandIdVisible@RenderViewContextMenu_Chromium@@MEBA_NH@Z
+?IsCommandIdVisible@RenderViewContextMenu@@UEBA_NH@Z
+?Init@ToolkitDelegateViews@@MEAAXPEAVSimpleMenuModel@ui@@@Z
+?Init@ToolkitDelegateViews@@UEAAXPEAVSimpleMenuModel@ui@@@Z
+?IsVisibleAt@SimpleMenuModel@ui@@UEBA_N_K@Z
+?GetSubmenuModelAt@SimpleMenuModel@ui@@UEBAPEAVMenuModel@2@_K@Z
+??1SimpleMenuModel@ui@@UEAA@XZ
+?GetItemCount@SimpleMenuModel@ui@@UEBA_KXZ
+?GetTypeAt@SimpleMenuModel@ui@@UEBA?AW4ItemType@MenuModel@2@_K@Z
+?GetCommandIdAt@SimpleMenuModel@ui@@UEBAH_K@Z
+?GetLabelAt@SimpleMenuModel@ui@@UEBA?AV?$basic_string@_SU?$char_traits@_S@__Cr@std@@V?$allocator@_S@23@@__Cr@std@@_K@Z
+??3@YAXPEAX@Z
+?WideToUTF16@base@@YA?AV?$basic_string@_SU?$char_traits@_S@__Cr@std@@V?$allocator@_S@23@@__Cr@std@@V?$basic_string_view@_WU?$char_traits@_W@__Cr@std@@@34@@Z
+?WideToUTF16@base@@YA?AV?$basic_string@_SU?$char_traits@_S@__Cr@std@@V?$allocator@_S@23@@__Cr@std@@V?$basic_string_view@_WU?$char_traits@_W@__Cr@std@@@45@@Z
+?WideToUTF16@base@@YA?AV?$basic_string@_SU?$char_traits@_S@__Cr@std@@V?$allocator@_S@23@@__Cr@std@@V?$basic_string_view@_WU?$char_traits@_W@__Cr@std@@@__Cr@std@@@Z
